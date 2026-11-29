@@ -10,19 +10,21 @@ Install using the `skills` CLI:
 npx skills add stevillis/genexus-development
 ```
 
-Or clone/copy this repository into your agent's skills directory (for example, `.agents/skills/genexus-development/`).
+Or clone this repository and copy `skills/genexus-development/` into your agent's skills directory (for example, `.agents/skills/genexus-development/`).
 
 ## Repository Structure
 
 ```text
 genexus-development/
-├── SKILL.md                                     # Core rules, workflow, and quick reference
 ├── README.md
 ├── LICENSE
-└── references/
-    ├── clean-code-and-architecture.md           # GeneXus Clean Code, KISS, DRY, SRP, and scope isolation
-    ├── formatting-and-naming-examples.md        # Good vs. bad examples and Event/Procedure refactoring
-    └── gxserver-commit-checklist.md             # GeneXus Server pre-commit and lock-hygiene checklist
+└── skills/
+    └── genexus-development/
+        ├── SKILL.md                                     # Core rules, workflow, and quick reference
+        └── references/
+            ├── clean-code-and-architecture.md           # GeneXus Clean Code, KISS, DRY, SRP, and scope isolation
+            ├── formatting-and-naming-examples.md        # Good vs. bad examples and Event/Procedure refactoring
+            └── gxserver-commit-checklist.md             # GeneXus Server pre-commit and lock-hygiene checklist
 ```
 
 ## What This Skill Enforces
