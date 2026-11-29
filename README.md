@@ -26,19 +26,30 @@ Guides generating, reviewing, and refactoring **GeneXus** code (`Procedures`, `W
 - **GeneXus Clean Code & Architecture**: Object-global scope isolation (`Procedure` vs. `Sub`), SRP across GeneXus object types, shallow control flow (`Return` / short-circuit `Exit`), DRY via `Procedures`, `Data Providers`, and `Enumerated Domains`, explicit `Parm()` direction qualifiers, centralized `Commit` boundaries, and scoped **Boy Scout Rule** cleanup.
 - **GeneXus Server Hygiene**: Releasing unused locks, cleaning debug/dead code, and inspecting object-by-object diffs before committing.
 
+### [`single-line-commit`](./skills/single-line-commit/SKILL.md)
+
+Generates a concise, single-line conventional commit message (`type(scope): description`) based exclusively on staged changes (`git diff --cached`):
+
+- **Staged-Only Analysis**: Reviews only `git diff --cached` so unstaged work is excluded.
+- **Conventional Format**: Enforces `type(scope): description` in the imperative mood (for example, `feat`, `fix`, `docs`, `refactor`, `chore`).
+- **Copy-Ready Output**: Returns only the commit message inside a `bash` code block without extra commentary.
+
 ## Repository Structure
 
 ```text
 agent-skills/
-├── README.md
+├── .gitignore
 ├── LICENSE
+├── README.md
 └── skills/
-    └── genexus-development/
-        ├── SKILL.md                                     # Core rules, workflow, and quick reference
-        └── references/
-            ├── clean-code-and-architecture.md           # GeneXus Clean Code, KISS, DRY, SRP, and scope isolation
-            ├── formatting-and-naming-examples.md        # Good vs. bad examples and Event/Procedure refactoring
-            └── gxserver-commit-checklist.md             # GeneXus Server pre-commit and lock-hygiene checklist
+    ├── genexus-development/
+    │   ├── SKILL.md                                     # Core rules, workflow, and quick reference
+    │   └── references/
+    │       ├── clean-code-and-architecture.md           # GeneXus Clean Code, KISS, DRY, SRP, and scope isolation
+    │       ├── formatting-and-naming-examples.md        # Good vs. bad examples and Event/Procedure refactoring
+    │       └── gxserver-commit-checklist.md             # GeneXus Server pre-commit and lock-hygiene checklist
+    └── single-line-commit/
+        └── SKILL.md                                     # Single-line conventional commit message generator
 ```
 
 ## License
