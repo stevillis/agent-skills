@@ -26,6 +26,14 @@ Guides generating, reviewing, and refactoring **GeneXus** code (`Procedures`, `W
 - **GeneXus Clean Code & Architecture**: Object-global scope isolation (`Procedure` vs. `Sub`), SRP across GeneXus object types, shallow control flow (`Return` / short-circuit `Exit`), DRY via `Procedures`, `Data Providers`, and `Enumerated Domains`, explicit `Parm()` direction qualifiers, centralized `Commit` boundaries, and scoped **Boy Scout Rule** cleanup.
 - **GeneXus Server Hygiene**: Releasing unused locks, cleaning debug/dead code, and inspecting object-by-object diffs before committing.
 
+### [`release-version`](./skills/release-version/SKILL.md)
+
+Automates semantic version bumping (`MAJOR.MINOR.PATCH`), `CHANGELOG.md` updates, verification checks, and annotated Git tagging:
+
+- **Semantic Versioning**: Inspects commit history since the latest tag to determine the bump level and updates version files with `uv run bump-my-version bump`.
+- **Changelog & Verification**: Adds a Keep a Changelog entry to `CHANGELOG.md` and runs `pytest`, `ruff`, and `djlint` checks before committing.
+- **Release Commit & Tagging**: Stages release artifacts (`pyproject.toml`, `skin_studio.py`, `CHANGELOG.md`, `uv.lock`), creates a conventional commit and annotated `vX.Y.Z` tag, and outputs the push command.
+
 ### [`single-line-commit`](./skills/single-line-commit/SKILL.md)
 
 Generates a concise, single-line conventional commit message (`type(scope): description`) based exclusively on staged changes (`git diff --cached`):
@@ -48,6 +56,8 @@ agent-skills/
     │       ├── clean-code-and-architecture.md           # GeneXus Clean Code, KISS, DRY, SRP, and scope isolation
     │       ├── formatting-and-naming-examples.md        # Good vs. bad examples and Event/Procedure refactoring
     │       └── gxserver-commit-checklist.md             # GeneXus Server pre-commit and lock-hygiene checklist
+    ├── release-version/
+    │   └── SKILL.md                                     # Semantic version bumping, changelog, and tagging workflow
     └── single-line-commit/
         └── SKILL.md                                     # Single-line conventional commit message generator
 ```
