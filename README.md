@@ -1,21 +1,35 @@
-# GeneXus Development Skill
+# Agent Skills
 
-An AI agent skill for generating, reviewing, and refactoring **GeneXus** code (`Procedures`, `Web Panels`, `Transactions`, `Data Providers`, and `Business Components`) with a focus on predictability, maintainability, safe debugging, and GeneXus Server hygiene.
+A collection of reusable AI agent skills following the `SKILL.md` standard.
 
 ## Installation
 
 Install using the `skills` CLI:
 
 ```bash
-npx skills add stevillis/genexus-development
+# Install all skills in this repository
+npx skills add stevillis/agent-skills
+
+# Or install a specific skill
+npx skills add stevillis/agent-skills --skill genexus-development
 ```
 
-Or clone this repository and copy `skills/genexus-development/` into your agent's skills directory (for example, `.agents/skills/genexus-development/`).
+Or clone this repository and copy a skill folder (for example, `skills/genexus-development/`) into your agent's skills directory (such as `.agents/skills/genexus-development/`).
+
+## Available Skills
+
+### [`genexus-development`](./skills/genexus-development/SKILL.md)
+
+Guides generating, reviewing, and refactoring **GeneXus** code (`Procedures`, `Web Panels`, `Transactions`, `Data Providers`, and `Business Components`) for predictability, maintainability, safe debugging, and GeneXus Server hygiene:
+
+- **Naming & Formatting**: `camelCase` for variables and `Subs` (preserving exact base-attribute casing like `&PROid`), `PascalCase` for named events, trailing comments on `EndEvent` / `EndSub`, and multi-line signatures for `5+` parameters.
+- **GeneXus Clean Code & Architecture**: Object-global scope isolation (`Procedure` vs. `Sub`), SRP across GeneXus object types, shallow control flow (`Return` / short-circuit `Exit`), DRY via `Procedures`, `Data Providers`, and `Enumerated Domains`, explicit `Parm()` direction qualifiers, centralized `Commit` boundaries, and scoped **Boy Scout Rule** cleanup.
+- **GeneXus Server Hygiene**: Releasing unused locks, cleaning debug/dead code, and inspecting object-by-object diffs before committing.
 
 ## Repository Structure
 
 ```text
-genexus-development/
+agent-skills/
 ├── README.md
 ├── LICENSE
 └── skills/
@@ -26,18 +40,6 @@ genexus-development/
             ├── formatting-and-naming-examples.md        # Good vs. bad examples and Event/Procedure refactoring
             └── gxserver-commit-checklist.md             # GeneXus Server pre-commit and lock-hygiene checklist
 ```
-
-## What This Skill Enforces
-
-- **Naming Conventions**: `camelCase` for variables and `Subs` (preserving exact base-attribute casing when a variable is based on a non-`camelCase` attribute like `&PROid`), and `PascalCase` for named events (`Event 'ConfirmOrder'`).
-- **Readable Formatting**: Trailing comments on `EndEvent` / `EndSub` blocks (`EndEvent // Start`, `EndSub // mySub`) and multi-line parameter declarations/calls for signatures with `5+` parameters.
-- **GeneXus-Specific Clean Code & Architecture**:
-  - Avoiding the object-global variable scope trap (`Procedure` vs. `Sub`) and Web Panel postback state pitfalls.
-  - SRP across `Web Panels`, `Procedures`, `Transactions`, `Data Providers`, and `Business Components`.
-  - Shallow control flow with guard clauses (`Return`) and short-circuiting `For Each` existence checks (`Exit` / `Return`).
-  - DRY via `Procedures`, `Data Providers`, and `Enumerated Domains`, plus explicit `Parm()` direction (`in:`, `out:`, `inout:`) and centralized `Commit` boundaries.
-  - Scoped **Boy Scout Rule** cleanup inside objects already being modified.
-- **GeneXus Server Hygiene**: Frequent `Release Lock` on untouched objects, debug/dead-code cleanup, and mandatory object-by-object diff review before committing.
 
 ## License
 
