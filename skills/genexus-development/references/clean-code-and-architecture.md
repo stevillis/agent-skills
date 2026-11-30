@@ -76,5 +76,6 @@ EndFor
 
 ## 5. Scoped Cleanup in GXserver Knowledge Bases
 
-- Clean up leftover `Msg()`/`Log.Debug()` traces, unreferenced variables, dead commented blocks, missing `EndEvent`/`EndSub` comments, and un-short-circuited existence-check `For Each` loops **only inside objects you already need to modify**.
+- Clean up leftover `Msg()`/`Log.Debug()` traces, missing `EndEvent`/`EndSub` comments, and un-short-circuited existence-check `For Each` loops **only inside objects you already need to modify**.
+- For potential dead code, commented-out blocks, or unreferenced variables inside modified objects, **inform the user** rather than deleting them automatically—developers may keep them intentionally to track risky changes and revert easily if needed.
 - Do not check out or lock *unrelated* objects solely for cosmetic cleanup during a bug fix or feature change; handle broader KB cleanup as a dedicated task to avoid unnecessary locks and merge conflicts.

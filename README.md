@@ -24,7 +24,7 @@ Guides generating, reviewing, and refactoring **GeneXus** code (`Procedures`, `W
 
 - **Naming & Formatting**: `camelCase` for variables and `Subs` (preserving exact base-attribute casing like `&PROid`), `PascalCase` for named events, trailing comments on `EndEvent` / `EndSub`, and multi-line signatures for `5+` parameters.
 - **GeneXus Clean Code & Architecture**: Object-global scope isolation (`Procedure` vs. `Sub`), SRP across GeneXus object types, shallow control flow (`Return` / short-circuit `Exit`), DRY via `Procedures`, `Data Providers`, and `Enumerated Domains`, explicit `Parm()` direction qualifiers, centralized `Commit` boundaries, and scoped **Boy Scout Rule** cleanup.
-- **GeneXus Server Hygiene**: Releasing unused locks, cleaning debug/dead code, and inspecting object-by-object diffs before committing.
+- **GeneXus Server Hygiene**: Summarizing modified objects, reminding developers to release unused locks in the IDE, cleaning temporary debug traces, flagging potential removable dead code for user review, and warning to inspect object-by-object diffs before committing.
 
 ### [`release-version`](./skills/release-version/SKILL.md)
 
